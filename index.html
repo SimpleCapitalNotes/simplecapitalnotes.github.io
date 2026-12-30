@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Capital Notes</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #16181d; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 28px; }
+    .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin: 24px 0; background: #fafafa; }
+    label { display: block; font-size: 14px; margin-top: 12px; font-weight: 600; }
+    input { width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
+    .result { margin-top: 16px; font-size: 18px; font-weight: 700; }
+    audio { width: 100%; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Simple Capital Notes</h1>
+    <p>Short notes on ETFs, real estate, and alternative assets — with calculators and audio.</p>
+  </header>
+
+  <article>
+    <h2>Sample Note: Why Compounding Beats Timing</h2>
+    <p>Replace this draft with your first 3–5 minute note. Upload an <code>audio.mp3</code> file to the same repository to enable playback below.</p>
+    <audio controls preload="none">
+      <source src="audio.mp3" type="audio/mpeg" />
+    </audio>
+  </article>
+
+  <section class="card">
+    <h3>Compound Return Calculator</h3>
+    <label for="initial">Initial investment ($)</label>
+    <input id="initial" type="number" value="10000" min="0" step="100" />
+
+    <label for="monthly">Monthly contribution ($)</label>
+    <input id="monthly" type="number" value="500" min="0" step="50" />
+
+    <label for="years">Years</label>
+    <input id="years" type="number" value="15" min="1" max="60" />
+
+    <label for="rate">Expected annual return (%)</label>
+    <input id="rate" type="number" value="8" min="0" max="30" step="0.5" />
+
+    <div class="result" id="output">Estimated value: —</div>
+  </section>
+
+  <script>
+    const ids = ["initial", "monthly", "years", "rate"];
+    const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    const out = document.getElementById("output");
+    const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+    function calc() {
+      const p = Number(els.initial.value) || 0;
+      const m = Number(els.monthly.value) || 0;
+      const y = Math.max(1, Number(els.years.value) || 1);
+      const r = (Number(els.rate.value) || 0) / 100 / 12;
+      const n = y * 12;
+      const fv = r === 0
+        ? p + m * n
+        : p * Math.pow(1 + r, n) + m * ((Math.pow(1 + r, n) - 1) / r);
+      out.textContent = "Estimated value: " + fmt.format(fv);
+    }
+
+    ids.forEach(id => els[id].addEventListener("input", calc));
+    calc();
+  </script>
+</body>
+</html>
