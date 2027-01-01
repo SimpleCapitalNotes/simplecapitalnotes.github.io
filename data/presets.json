@@ -1,51 +1,53 @@
 {
-  "as_of": "2026-12-31",
-  "update_cadence": "annual",
-  "items": [
-    {
-      "id": "sp500",
-      "name": "S&P 500 Preset",
-      "category": "ETF",
-      "cagr_pct": 10.5,
-      "period": "10Y historical (illustrative)",
-      "currency": "USD",
-      "ter_note": "Low-cost index benchmark"
-    },
-    {
-      "id": "world",
-      "name": "Global Equity ETF Preset",
-      "category": "ETF",
-      "cagr_pct": 8.8,
-      "period": "10Y historical (illustrative)",
-      "currency": "USD",
-      "ter_note": "Broad developed/EM mix"
-    },
-    {
-      "id": "dividend",
-      "name": "Quality Dividend ETF Preset",
-      "category": "ETF",
-      "cagr_pct": 7.6,
-      "period": "10Y historical (illustrative)",
-      "currency": "USD",
-      "ter_note": "Income-tilted sleeve"
-    },
-    {
-      "id": "reit_fund",
-      "name": "Listed Real Estate Fund Preset",
-      "category": "Fund",
-      "cagr_pct": 6.4,
-      "period": "10Y historical (illustrative)",
-      "currency": "USD",
-      "ter_note": "Rate-sensitive real assets"
-    },
-    {
-      "id": "active_eq",
-      "name": "Active Equity Fund Preset",
-      "category": "Fund",
-      "cagr_pct": 8.1,
-      "period": "10Y historical (illustrative)",
-      "currency": "USD",
-      "ter_note": "Net of stated TER snapshot"
-    }
-  ]
+  "as_of": "2027-01-01",
+  "cadence": "semi_annual_stocks_annual_presets",
+  "categories": {
+    "etfs": [
+      { "id": "voo", "name": "S&P 500", "ticker": "VOO", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "vti", "name": "Total US Market", "ticker": "VTI", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "qqq", "name": "Nasdaq-100", "ticker": "QQQ", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "vt", "name": "Global Equity", "ticker": "VT", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "schd", "name": "Dividend / Value", "ticker": "SCHD", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } }
+    ],
+    "funds": [
+      { "id": "fund_global", "name": "Global Equity Fund", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "fund_us_large", "name": "US Large-Cap Blend Fund", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "fund_balanced", "name": "Balanced / Multi-Asset Fund", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "fund_eu", "name": "European Equity Fund", "currency": "EUR", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "fund_money", "name": "Short / Money Market Fund", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } }
+    ],
+    "bonds": [
+      { "id": "bond_global", "name": "Global Sovereign Bonds", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "bond_us", "name": "US Treasuries", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "bond_eu", "name": "Eurozone Government Bonds", "currency": "EUR", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "bond_uk", "name": "UK Gilts", "currency": "GBP", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "bond_tips", "name": "Inflation-Linked Bonds", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } }
+    ],
+    "reits": [
+      { "id": "reit_global", "name": "Global REITs", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "reit_us", "name": "US REITs", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "reit_eu", "name": "European Real Estate", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "reit_uk", "name": "UK Property Funds", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "reit_comm", "name": "Commercial / Mixed Property", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } }
+    ],
+    "crypto": [
+      { "id": "btc", "name": "Bitcoin", "ticker": "BTC", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "eth", "name": "Ethereum", "ticker": "ETH", "windows": { "5y": null, "3y": null, "1y": null } },
+      { "id": "bnb", "name": "BNB", "ticker": "BNB", "windows": { "5y": null, "3y": null, "1y": null } },
+      { "id": "xrp", "name": "XRP", "ticker": "XRP", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "sol", "name": "Solana", "ticker": "SOL", "windows": { "3y": null, "1y": null } },
+      { "id": "trx", "name": "TRON", "ticker": "TRX", "windows": { "5y": null, "3y": null, "1y": null } },
+      { "id": "ada", "name": "Cardano", "ticker": "ADA", "windows": { "5y": null, "3y": null, "1y": null } },
+      { "id": "doge", "name": "Dogecoin", "ticker": "DOGE", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "link", "name": "Chainlink", "ticker": "LINK", "windows": { "5y": null, "3y": null, "1y": null } },
+      { "id": "avax", "name": "Avalanche", "ticker": "AVAX", "windows": { "3y": null, "1y": null } }
+    ],
+    "stocks_featured": [
+      { "id": "aapl", "name": "Apple", "ticker": "AAPL", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "msft", "name": "Microsoft", "ticker": "MSFT", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "nvda", "name": "NVIDIA", "ticker": "NVDA", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "amzn", "name": "Amazon", "ticker": "AMZN", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
+      { "id": "jnj", "name": "Johnson & Johnson", "ticker": "JNJ", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } }
+    ]
+  }
 }
