@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculator — Simple Capital Notes</title>
+  <style>
+    :root {
+      --bg: #f4f5f0;
+      --surface: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --accent: #2e5c45;
+      --accent-soft: #e6efe9;
+      --border: #d9e2ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    h1 {
+      margin: 24px 0 6px;
+      font-size: 1.7rem;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .tabs, .presets, .windows {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn, .preset-btn, .win-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active, .preset-btn.active, .win-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .section-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 16px 0 8px;
+    }
+    .search-wrap {
+      position: relative;
+      margin-top: 12px;
+    }
+    .search-results {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .search-item {
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .radio-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.92rem;
+    }
+    .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .kpi-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    footer {
+      margin-top: 32px;
+      padding: 20px 0 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">Simple Capital Notes</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Notes</a>
+        <a class="active" href="calculator.html">Calculator</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Compounding Calculator</h1>
+    <p class="subtitle">
+      Selected preset: <strong id="selected-title">Loading…</strong>
+    </p>
+
+    <section class="card" aria-label="Inputs">
+      <div class="tabs" id="category-tabs"></div>
+
+      <span class="section-label">Presets</span>
+      <div class="presets" id="preset-list"></div>
+
+      <div class="search-wrap" id="stock-search-wrap" style="display:none;">
+        <label class="field">
+          <span>Optional stock search (S&amp;P 500)</span>
+          <input id="stock-search" type="text" placeholder="Search ticker or company (e.g. AAPL, Microsoft)" autocomplete="off" />
+        </label>
+        <div class="search-results" id="stock-results"></div>
+      </div>
+
+      <div id="window-wrap" style="display:none;">
+        <span class="section-label">Historical return window</span>
+        <div class="windows" id="window-buttons"></div>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span>Annual return (%) <span class="badge" id="return-badge">Manual</span></span>
+          <input id="return-input" type="number" step="0.1" value="7" />
+        </label>
+        <label class="field">
+          <span>Starting principal (USD)</span>
+          <input id="principal-input" type="number" min="0" step="100" value="10000" />
+        </label>
+        <label class="field">
+          <span>Time horizon (years)</span>
+          <input id="years-input" type="number" min="0" max="60" step="1" value="10" />
+        </label>
+      </div>
+
+      <div class="radio-row">
+        <span>Monthly contribution:</span>
+        <label><input type="radio" name="monthly-toggle" id="monthly-no" checked /> No</label>
+        <label><input type="radio" name="monthly-toggle" id="monthly-yes" /> Yes</label>
+      </div>
+
+      <div class="grid" id="monthly-wrap" style="display:none;">
+        <label class="field">
+          <span>Monthly contribution (USD)</span>
+          <input id="monthly-input" type="number" min="0" step="50" value="0" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card results" aria-label="Results">
+      <div class="kpi">
+        <div class="kpi-label">Projected value</div>
+        <div class="kpi-value" id="result-final">$0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total contributed</div>
+        <div class="kpi-value" id="result-contrib">$0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Estimated gain</div>
+        <div class="kpi-value" id="result-gain">$0</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Simple Capital Notes — educational reference only.</span>
+    <a href="disclaimer.html">Disclaimer</a>
+  </footer>
+
+  <script src="assets/calculator.js"></script>
+</body>
+</html>
