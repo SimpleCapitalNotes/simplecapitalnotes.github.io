@@ -1,606 +1,191 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simple Capital Notes — Evidence-Based Capital & Real Estate Notes</title>
-  <meta name="description" content="Independent notes on ETFs, funds, real estate cashflow, and capital challenges. Not financial advice." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Capital Notes</title>
   <style>
     :root {
-      --slate: #1f2933;
-      --slate-muted: #52606d;
-      --dollar-green: #2e5c45;
-      --dollar-green-dark: #234735;
-      --paper: #f4f5f0;
+      --bg: #f4f5f0;
       --surface: #ffffff;
-      --border: #d9dfd9;
-      --accent-soft: #e6efe9;
+      --text: #1f2933;
+      --muted: #52606d;
+      --accent: #2e5c45;
+      --border: #d9e2ec;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--paper);
-      color: var(--slate);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
     }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header */
     header {
-      background: var(--slate);
-      color: var(--paper);
-      border-bottom: 3px solid var(--dollar-green);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
     }
-    .nav-wrap {
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .topbar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
     .brand {
-      color: var(--paper);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
       text-decoration: none;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 4px;
-      background: var(--dollar-green);
-      color: var(--paper);
-      font-family: Georgia, serif;
-      font-weight: 700;
     }
     nav {
       display: flex;
       gap: 18px;
-      flex-wrap: wrap;
+      font-size: 0.95rem;
     }
     nav a {
-      color: #dce3df;
+      color: var(--muted);
       text-decoration: none;
-      font-size: 0.94rem;
     }
-    nav a:hover { color: #ffffff; text-decoration: underline; }
-
-    /* Hero */
-    .hero {
-      padding: 48px 0 32px;
-      border-bottom: 1px solid var(--border);
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--dollar-green);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2rem, 4vw, 2.9rem);
-      line-height: 1.18;
-      margin: 0 0 14px;
-      font-weight: 700;
-    }
-    .lead {
-      max-width: 720px;
-      color: var(--slate-muted);
-      font-size: 1.08rem;
-      margin: 0 0 24px;
-    }
-    .cta-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 6px;
-      text-decoration: none;
+    nav a:hover, nav a.active {
+      color: var(--accent);
       font-weight: 600;
-      font-size: 0.95rem;
-      border: 1px solid transparent;
-      cursor: pointer;
     }
-    .btn-primary {
-      background: var(--dollar-green);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--dollar-green-dark); }
-    .btn-secondary {
-      background: transparent;
-      color: var(--slate);
-      border-color: var(--slate);
-    }
-
-    /* Sections */
-    section { padding: 36px 0; border-bottom: 1px solid var(--border); }
-    h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.55rem;
-      margin: 0 0 8px;
-    }
-    .section-sub {
-      color: var(--slate-muted);
-      margin: 0 0 20px;
-      font-size: 0.96rem;
-    }
-
-    /* Ad Slots (reserved, hidden in MVP until traffic justifies) */
-    .ad-slot {
-      display: none;
-      margin: 24px 0;
-      padding: 14px;
-      border: 1px dashed var(--border);
-      background: #fafbf8;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--slate-muted);
-    }
-    .ad-slot.is-active { display: block; }
-
-    /* Grids & Cards */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--dollar-green);
-      background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: 4px;
-      margin-bottom: 10px;
-    }
-    .card h3 { margin: 0 0 8px; font-size: 1.15rem; }
-    .card p { margin: 0 0 12px; color: var(--slate-muted); font-size: 0.94rem; }
-    .meta { font-size: 0.82rem; color: var(--slate-muted); }
-
-    /* Calculator */
-    .calc-panel {
+    .hero {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 24px;
+      padding: 28px;
+      margin-top: 24px;
     }
-    @media (max-width: 820px) {
-      .calc-panel { grid-template-columns: 1fr; }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.8rem;
+      line-height: 1.25;
     }
-    .field { margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
     }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #b8c2be;
-      border-radius: 6px;
-      font-size: 1rem;
-      background: #fff;
-      color: var(--slate);
-    }
-    .preset-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .pill {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--slate);
-      font-size: 0.83rem;
-      cursor: pointer;
-    }
-    .pill.active {
-      background: var(--dollar-green);
+    .cta {
+      display: inline-block;
+      background: var(--accent);
       color: #fff;
-      border-color: var(--dollar-green);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.95rem;
     }
-    .result-box {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .rates-bar {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
-    .kpi {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--dollar-green);
-      margin: 4px 0 12px;
+    section.notes {
+      margin-top: 28px;
     }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+    section.notes h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
     }
-    .kpi-mini {
+    .note-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px;
-    }
-    .kpi-mini span { display: block; font-size: 0.78rem; color: var(--slate-muted); }
-    .kpi-mini strong { font-size: 1.05rem; }
-    .calc-note {
-      font-size: 0.82rem;
-      color: var(--slate-muted);
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-    .calc-note a { color: var(--dollar-green); font-weight: 600; }
-
-    /* Audio & Newsletter */
-    .audio-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .newsletter-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      max-width: 540px;
+    .note-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
     }
-    .newsletter-form input { flex: 1 1 240px; }
-
-    /* Footer */
+    .note-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
     footer {
-      background: var(--slate);
-      color: #cbd5d0;
-      padding: 28px 0;
-      font-size: 0.9rem;
-    }
-    footer a { color: #ffffff; }
-    .footer-row {
+      margin-top: 40px;
+      padding: 20px 0 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
       display: flex;
       justify-content: space-between;
-      gap: 16px;
       flex-wrap: wrap;
+      gap: 12px;
     }
+    footer a { color: var(--accent); text-decoration: none; }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav-wrap">
-      <a class="brand" href="/">
-        <span class="brand-mark">$</span>
-        <span>Simple Capital Notes</span>
-      </a>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">Simple Capital Notes</a>
       <nav aria-label="Primary">
-        <a href="#notes">Notes</a>
-        <a href="#calculator">Calculator</a>
-        <a href="#challenges">Challenges</a>
-        <a href="#newsletter">Newsletter</a>
-        <a href="disclaimer.html">Methodology &amp; Disclaimer</a>
+        <a class="active" href="index.html">Notes</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="disclaimer.html">Disclaimer</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="eyebrow">Independent Capital Research</span>
-      <h1>Clear capital notes, sourced numbers, zero hype.</h1>
-      <p class="lead">
-        Evidence-based breakdowns of ETFs, funds, real estate cashflow (resident and non-resident),
-        and disciplined capital challenges. Every note separates hard data from opinion.
+  <main class="wrap">
+    <div class="hero">
+      <h1>Calm, numbers-first notes on compounding and asset classes.</h1>
+      <p>
+        Editorial breakdowns of ETFs, funds, sovereign bonds, REITs, crypto, and equities—paired
+        with a standalone calculator when you want to test assumptions.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#calculator">Open Preset Calculator</a>
-        <a class="btn btn-secondary" href="#notes">Read Latest Notes</a>
-      </div>
-    </section>
+      <a class="cta" href="calculator.html">Open Calculator</a>
+      <div class="rates-bar" id="rates-status">FX rates: loading…</div>
+    </div>
 
-    <div class="ad-slot" data-ad-slot="top-leaderboard">Reserved ad slot (inactive in MVP)</div>
-
-    <section id="calculator">
-      <h2>Preset Return Calculator</h2>
-      <p class="section-sub">
-        Annualized preset returns are updated once a year (<code>data/presets.json</code>). Currency switching uses daily indicative FX rates (<code>data/rates.json</code>).
-      </p>
-
-      <div class="calc-panel">
-        <div>
-          <div class="field">
-            <label for="presetSelect">Preset (ETFs &amp; Funds)</label>
-            <select id="presetSelect"></select>
-            <div class="preset-pills" id="presetPills"></div>
-          </div>
-
-          <div class="field">
-            <label for="currencySelect">Display Currency</label>
-            <select id="currencySelect">
-              <option value="USD">USD ($)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="GBP">GBP (£)</option>
-              <option value="CHF">CHF</option>
-              <option value="CAD">CAD (C$)</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="initialAmount">Initial Capital</label>
-            <input id="initialAmount" type="number" value="5000" min="0" step="100" />
-          </div>
-
-          <div class="field">
-            <label for="monthlyContribution">Monthly Contribution</label>
-            <input id="monthlyContribution" type="number" value="500" min="0" step="50" />
-          </div>
-
-          <div class="field">
-            <label for="yearsInput">Horizon (Years)</label>
-            <input id="yearsInput" type="number" value="10" min="1" max="40" step="1" />
-          </div>
-        </div>
-
-        <div class="result-box">
-          <div>
-            <div class="meta" id="presetMeta">Loading preset methodology...</div>
-            <div class="kpi" id="projectedValue">—</div>
-            <div class="kpi-grid">
-              <div class="kpi-mini">
-                <span>Total Contributions</span>
-                <strong id="totalContributions">—</strong>
-              </div>
-              <div class="kpi-mini">
-                <span>Estimated Gain</span>
-                <strong id="estimatedGain">—</strong>
-              </div>
-            </div>
-          </div>
-          <div class="calc-note">
-            <div id="fxStatus" style="margin-bottom:6px;">FX status: fallback</div>
-            Historical data (CAGR, methodology, currency) — not financial advice.
-            <a href="disclaimer.html">Methodology &amp; Disclaimer</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="notes">
-      <h2>Latest Capital Notes</h2>
-      <p class="section-sub">Each note targets 3–5 cited sources and clearly separates hard metrics from commentary.</p>
-      <div class="grid-3">
-        <article class="card">
-          <span class="tag">ETFs &amp; Funds</span>
-          <h3>S&amp;P 500 vs. Global Core Presets</h3>
-          <p>Comparing 10-year historical CAGR, fee drag (TER), and why currency denomination matters when benchmarking.</p>
-          <div class="meta">Draft queue · 3–5 sources planned</div>
-        </article>
-        <article class="card">
-          <span class="tag">Real Estate</span>
-          <h3>Gross vs. Net Cashflow: Resident &amp; Non-Resident</h3>
-          <p>Modeling LTV/LTC assumptions, vacancy, property management, maintenance, and taxes before claiming rental profit.</p>
-          <div class="meta">Draft queue · Case study template</div>
-        </article>
-        <article class="card">
-          <span class="tag">Alternatives</span>
-          <h3>Collectibles &amp; Hard Assets: Notes Only</h3>
-          <p>Why watches, cars, and cards stay in editorial commentary rather than compounding calculators.</p>
-          <div class="meta">Draft queue · Articles only</div>
-        </article>
-      </div>
-    </section>
-
-    <section id="challenges">
-      <h2>Capital Challenges</h2>
-      <p class="section-sub">Modelled progression logs that explicitly separate fresh contributions from market gains.</p>
-      <div class="card">
-        <span class="tag">Challenge #01</span>
-        <h3>$5,000 → $50,000 Discipline Log</h3>
-        <p>Tracks starting capital, scheduled deposits, allocation rules, and drawdown notes without conflating cash additions with investment return.</p>
-        <div class="meta">Historical/illustrative log — <a href="disclaimer.html" style="color:var(--dollar-green);">not financial advice</a>.</div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Audio Companion</h2>
-      <div class="audio-box">
-        <div>
-          <strong>Note Audio Briefing (Placeholder)</strong>
-          <div class="meta">Drop your MP3 files in <code>/audio/</code> and link them per note.</div>
-        </div>
-        <audio controls preload="none">
-          <source src="audio/sample-note.mp3" type="audio/mpeg" />
-        </audio>
-      </div>
-    </section>
-
-    <section id="newsletter">
-      <h2>Weekly Capital Notes</h2>
-      <p class="section-sub">One concise email when new sourced notes, real estate breakdowns, or challenge updates publish.</p>
-      <form class="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('nlMsg').textContent = 'Connect your ESP endpoint (e.g. Buttondown/ConvertKit) before launch.';">
-        <input type="email" required placeholder="you@example.com" aria-label="Email address" />
-        <button class="btn btn-primary" type="submit">Subscribe</button>
-      </form>
-      <div id="nlMsg" class="meta" style="margin-top:8px;"></div>
+    <section class="notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Latest Capital Notes</h2>
+      <article class="note-card">
+        <h3>Why Return Windows Matter More Than Single Headlines</h3>
+        <p>Comparing 1Y, 3Y, 5Y, and 10Y annualized windows exposes sequence risk before you pick a preset.</p>
+      </article>
+      <article class="note-card">
+        <h3>Separating Funds, REITs, and Single Stocks</h3>
+        <p>Keep broad benchmarks, property funds, and individual S&amp;P 500 tickers distinct so your mental model stays clean.</p>
+      </article>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-row">
-      <div>
-        <strong>Simple Capital Notes</strong> · Independent financial commentary (not financial advice).
-      </div>
-      <div>
-        <a href="disclaimer.html">Methodology &amp; Disclaimer</a>
-      </div>
-    </div>
+  <footer class="wrap">
+    <span>Simple Capital Notes — educational reference only.</span>
+    <a href="disclaimer.html">Disclaimer</a>
   </footer>
 
   <script>
-    const FALLBACK_RATES = {
-      as_of: "2026-12-31",
-      base: "USD",
-      rates: { USD: 1, EUR: 0.92, GBP: 0.79, CHF: 0.88, CAD: 1.38 }
-    };
-
-    const FALLBACK_PRESETS = {
-      as_of: "2026-12-31",
-      items: [
-        { id: "sp500", name: "S&P 500 Preset", category: "ETF", cagr_pct: 10.5, period: "10Y historical (illustrative)", currency: "USD", ter_note: "Low-cost index benchmark" },
-        { id: "world", name: "Global Equity ETF Preset", category: "ETF", cagr_pct: 8.8, period: "10Y historical (illustrative)", currency: "USD", ter_note: "Broad developed/EM mix" },
-        { id: "dividend", name: "Quality Dividend ETF Preset", category: "ETF", cagr_pct: 7.6, period: "10Y historical (illustrative)", currency: "USD", ter_note: "Income-tilted sleeve" },
-        { id: "reit_fund", name: "Listed Real Estate Fund Preset", category: "Fund", cagr_pct: 6.4, period: "10Y historical (illustrative)", currency: "USD", ter_note: "Rate-sensitive real assets" },
-        { id: "active_eq", name: "Active Equity Fund Preset", category: "Fund", cagr_pct: 8.1, period: "10Y historical (illustrative)", currency: "USD", ter_note: "Net of stated TER snapshot" }
-      ]
-    };
-
-    const state = {
-      presets: FALLBACK_PRESETS.items,
-      ratesData: FALLBACK_RATES,
-      selectedId: FALLBACK_PRESETS.items[0].id
-    };
-
-    function formatMoney(amount, currency) {
-      return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency,
-        maximumFractionDigits: 0
-      }).format(amount);
-    }
-
-    function renderPresets() {
-      const select = document.getElementById("presetSelect");
-      const pills = document.getElementById("presetPills");
-      select.innerHTML = "";
-      pills.innerHTML = "";
-
-      state.presets.forEach((item) => {
-        const opt = document.createElement("option");
-        opt.value = item.id;
-        opt.textContent = `${item.name} (${item.cagr_pct}% / yr)`;
-        select.appendChild(opt);
-
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "pill" + (item.id === state.selectedId ? " active" : "");
-        pill.textContent = `${item.category}: ${item.name}`;
-        pill.addEventListener("click", () => {
-          state.selectedId = item.id;
-          select.value = item.id;
-          renderPresets();
-          calculate();
-        });
-        pills.appendChild(pill);
+    fetch("data/rates.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const el = document.getElementById("rates-status");
+        if (!data || !data.rates) {
+          el.textContent = "FX rates: unavailable";
+          return;
+        }
+        const pairs = ["EUR", "GBP", "CZK"]
+          .filter((k) => typeof data.rates[k] === "number")
+          .map((k) => `USD/${k}: ${data.rates[k]}`);
+        const stamp = data.as_of || data.updated_at || "";
+        el.textContent = pairs.length
+          ? `FX rates (${stamp}): ${pairs.join(" · ")}`
+          : "FX rates: loaded";
+      })
+      .catch(() => {
+        const el = document.getElementById("rates-status");
+        if (el) el.textContent = "FX rates: unavailable";
       });
-      select.value = state.selectedId;
-    }
-
-    function calculate() {
-      const preset = state.presets.find((p) => p.id === state.selectedId) || state.presets[0];
-      const currency = document.getElementById("currencySelect").value;
-      const rate = state.ratesData.rates[currency] || 1;
-
-      const initialDisplay = Math.max(0, Number(document.getElementById("initialAmount").value) || 0);
-      const monthlyDisplay = Math.max(0, Number(document.getElementById("monthlyContribution").value) || 0);
-      const years = Math.min(40, Math.max(1, Number(document.getElementById("yearsInput").value) || 1));
-
-      // Convert display input to USD for calculation, then back to display currency
-      const initialUsd = initialDisplay / rate;
-      const monthlyUsd = monthlyDisplay / rate;
-      const r = (preset.cagr_pct / 100) / 12;
-      const months = years * 12;
-
-      const futureUsd = r === 0
-        ? initialUsd + monthlyUsd * months
-        : initialUsd * Math.pow(1 + r, months) + monthlyUsd * ((Math.pow(1 + r, months) - 1) / r);
-
-      const contributedUsd = initialUsd + monthlyUsd * months;
-      const gainUsd = futureUsd - contributedUsd;
-
-      document.getElementById("presetMeta").textContent =
-        `${preset.currency} preset · ${preset.cagr_pct}% CAGR · ${preset.period} · ${preset.ter_note}`;
-      document.getElementById("projectedValue").textContent = formatMoney(futureUsd * rate, currency);
-      document.getElementById("totalContributions").textContent = formatMoney(contributedUsd * rate, currency);
-      document.getElementById("estimatedGain").textContent = formatMoney(gainUsd * rate, currency);
-      document.getElementById("fxStatus").textContent =
-        `Indicative FX rates as of ${state.ratesData.as_of} (base ${state.ratesData.base}).`;
-    }
-
-    async function initData() {
-      try {
-        const [presetsRes, ratesRes] = await Promise.all([
-          fetch("data/presets.json", { cache: "no-store" }),
-          fetch("data/rates.json", { cache: "no-store" })
-        ]);
-        if (presetsRes.ok) {
-          const p = await presetsRes.json();
-          if (Array.isArray(p.items) && p.items.length) state.presets = p.items;
-        }
-        if (ratesRes.ok) {
-          const r = await ratesRes.json();
-          if (r && r.rates) state.ratesData = r;
-        }
-      } catch (_) {
-        // Keep safe fallback data on local preview or fetch failure
-      }
-      state.selectedId = state.presets[0].id;
-      renderPresets();
-      calculate();
-    }
-
-    ["presetSelect", "currencySelect", "initialAmount", "monthlyContribution", "yearsInput"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", (e) => {
-        if (id === "presetSelect") {
-          state.selectedId = e.target.value;
-          renderPresets();
-        }
-        calculate();
-      });
-    });
-
-    initData();
   </script>
 </body>
 </html>
