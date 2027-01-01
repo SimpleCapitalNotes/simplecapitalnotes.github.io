@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-12-31",
+  "update_cadence": "annual",
+  "items": [
+    {
+      "id": "sp500",
+      "name": "S&P 500 Preset",
+      "category": "ETF",
+      "cagr_pct": 10.5,
+      "period": "10Y historical (illustrative)",
+      "currency": "USD",
+      "ter_note": "Low-cost index benchmark"
+    },
+    {
+      "id": "world",
+      "name": "Global Equity ETF Preset",
+      "category": "ETF",
+      "cagr_pct": 8.8,
+      "period": "10Y historical (illustrative)",
+      "currency": "USD",
+      "ter_note": "Broad developed/EM mix"
+    },
+    {
+      "id": "dividend",
+      "name": "Quality Dividend ETF Preset",
+      "category": "ETF",
+      "cagr_pct": 7.6,
+      "period": "10Y historical (illustrative)",
+      "currency": "USD",
+      "ter_note": "Income-tilted sleeve"
+    },
+    {
+      "id": "reit_fund",
+      "name": "Listed Real Estate Fund Preset",
+      "category": "Fund",
+      "cagr_pct": 6.4,
+      "period": "10Y historical (illustrative)",
+      "currency": "USD",
+      "ter_note": "Rate-sensitive real assets"
+    },
+    {
+      "id": "active_eq",
+      "name": "Active Equity Fund Preset",
+      "category": "Fund",
+      "cagr_pct": 8.1,
+      "period": "10Y historical (illustrative)",
+      "currency": "USD",
+      "ter_note": "Net of stated TER snapshot"
+    }
+  ]
+}
