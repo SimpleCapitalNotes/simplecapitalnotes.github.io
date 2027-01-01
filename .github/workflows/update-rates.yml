@@ -1,0 +1,45 @@
+name: Update FX Rates
+
+on:
+  schedule:
+    - cron: "15 1 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch USD rates and write data/rates.json
+        run: |
+          python3 - <<'EOF'
+          import json, urllib.request
+          url = "https://open.er-api.com/v6/latest/USD"
+          with urllib.request.urlopen(url, timeout=20) as resp:
+              payload = json.loads(resp.read().decode("utf-8"))
+          rates_src = payload.get("rates", {})
+          out = {
+              "as_of": payload.get("time_last_update_utc", "")[:16],
+              "base": "USD",
+              "rates": {
+                  "USD": 1,
+                  "EUR": round(float(rates_src["EUR"]), 4),
+                  "GBP": round(float(rates_src["GBP"]), 4),
+                  "CHF": round(float(rates_src["CHF"]), 4),
+                  "CAD": round(float(rates_src["CAD"]), 4),
+              },
+          }
+          with open("data/rates.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, indent=2)
+              f.write("\n")
+          EOF
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/rates.json
+          git diff --staged --quiet || git commit -m "chore: update daily FX rates"
+          git push
