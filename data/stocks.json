@@ -1,0 +1,9 @@
+{
+  "as_of": "2027-01-01",
+  "cadence": "semi_annual",
+  "items": [
+    { "t": "AAPL", "n": "Apple Inc.", "w": { "10y": null, "5y": null, "3y": null, "1y": null } },
+    { "t": "MSFT", "n": "Microsoft Corporation", "w": { "10y": null, "5y": null, "3y": null, "1y": null } },
+    { "t": "NVDA", "n": "NVIDIA Corporation", "w": { "10y": null, "5y": null, "3y": null, "1y": null } }
+  ]
+}
