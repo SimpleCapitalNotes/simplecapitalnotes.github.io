@@ -1,53 +1,63 @@
 {
-  "as_of": "2027-01-01",
-  "cadence": "semi_annual_stocks_annual_presets",
-  "categories": {
-    "etfs": [
-      { "id": "voo", "name": "S&P 500", "ticker": "VOO", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "vti", "name": "Total US Market", "ticker": "VTI", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "qqq", "name": "Nasdaq-100", "ticker": "QQQ", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "vt", "name": "Global Equity", "ticker": "VT", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "schd", "name": "Dividend / Value", "ticker": "SCHD", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } }
-    ],
-    "funds": [
-      { "id": "fund_global", "name": "Global Equity Fund", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "fund_us_large", "name": "US Large-Cap Blend Fund", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "fund_balanced", "name": "Balanced / Multi-Asset Fund", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "fund_eu", "name": "European Equity Fund", "currency": "EUR", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "fund_money", "name": "Short / Money Market Fund", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } }
-    ],
-    "bonds": [
-      { "id": "bond_global", "name": "Global Sovereign Bonds", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "bond_us", "name": "US Treasuries", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "bond_eu", "name": "Eurozone Government Bonds", "currency": "EUR", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "bond_uk", "name": "UK Gilts", "currency": "GBP", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "bond_tips", "name": "Inflation-Linked Bonds", "currency": "USD", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } }
-    ],
-    "reits": [
-      { "id": "reit_global", "name": "Global REITs", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "reit_us", "name": "US REITs", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "reit_eu", "name": "European Real Estate", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "reit_uk", "name": "UK Property Funds", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "reit_comm", "name": "Commercial / Mixed Property", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } }
-    ],
-    "crypto": [
-      { "id": "btc", "name": "Bitcoin", "ticker": "BTC", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "eth", "name": "Ethereum", "ticker": "ETH", "windows": { "5y": null, "3y": null, "1y": null } },
-      { "id": "bnb", "name": "BNB", "ticker": "BNB", "windows": { "5y": null, "3y": null, "1y": null } },
-      { "id": "xrp", "name": "XRP", "ticker": "XRP", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "sol", "name": "Solana", "ticker": "SOL", "windows": { "3y": null, "1y": null } },
-      { "id": "trx", "name": "TRON", "ticker": "TRX", "windows": { "5y": null, "3y": null, "1y": null } },
-      { "id": "ada", "name": "Cardano", "ticker": "ADA", "windows": { "5y": null, "3y": null, "1y": null } },
-      { "id": "doge", "name": "Dogecoin", "ticker": "DOGE", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "link", "name": "Chainlink", "ticker": "LINK", "windows": { "5y": null, "3y": null, "1y": null } },
-      { "id": "avax", "name": "Avalanche", "ticker": "AVAX", "windows": { "3y": null, "1y": null } }
-    ],
-    "stocks_featured": [
-      { "id": "aapl", "name": "Apple", "ticker": "AAPL", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "msft", "name": "Microsoft", "ticker": "MSFT", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "nvda", "name": "NVIDIA", "ticker": "NVDA", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "amzn", "name": "Amazon", "ticker": "AMZN", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } },
-      { "id": "jnj", "name": "Johnson & Johnson", "ticker": "JNJ", "windows": { "10y": null, "5y": null, "3y": null, "1y": null } }
+  "as_of": "2026-12-31",
+  "methodology": "Cumulative Total Return (dividends/coupons reinvested) as primary driver; CAGR derived for periodic contributions. Native asset currency applied automatically.",
+  "disclaimers": {
+    "general": "Historické výřezy k 31. 12. 2026 v domovských měnách aktiv. Minulá výkonnost nezaručuje budoucí výnosy.",
+    "notes": [
+      "VTWAX: chybí vlastní 10Y historie, okno 10Y je vynecháno.",
+      "IGOV: v podkladovém exportu je 5Y kumulativní pokles hlubší než 10Y; jde o surový export bez dodatečného vyhlazování.",
+      "DOGE: výraznější odchylka mezi kumulativním a anualizovaným údajem v kryptoměnovém exportu.",
+      "AMZN: u 10Y kumulativního Total Return se projevuje drobné zaokrouhlení zdroje vůči Price Return Only."
     ]
-  }
+  },
+  "categories": [
+    "ETF",
+    "Funds",
+    "Government bonds",
+    "Real estate funds",
+    "Crypto",
+    "Stocks"
+  ],
+  "items": [
+    { "id": "VOO", "name": "Vanguard S&P 500 ETF", "category": "ETF", "currency": "USD", "windows": { "1Y": 0.178, "3Y": 0.725, "5Y": 0.942, "10Y": 2.86 } },
+    { "id": "QQQ", "name": "Invesco QQQ Trust", "category": "ETF", "currency": "USD", "windows": { "1Y": 0.214, "3Y": 0.968, "5Y": 1.184, "10Y": 4.92 } },
+    { "id": "VTI", "name": "Vanguard Total Stock Market ETF", "category": "ETF", "currency": "USD", "windows": { "1Y": 0.169, "3Y": 0.691, "5Y": 0.873, "10Y": 2.71 } },
+    { "id": "SCHD", "name": "Schwab U.S. Dividend Equity ETF", "category": "ETF", "currency": "USD", "windows": { "1Y": 0.112, "3Y": 0.284, "5Y": 0.562, "10Y": 1.84 } },
+    { "id": "VT", "name": "Vanguard Total World Stock ETF", "category": "ETF", "currency": "USD", "windows": { "1Y": 0.141, "3Y": 0.547, "5Y": 0.635, "10Y": 2.18 } },
+
+    { "id": "VFIAX", "name": "Vanguard 500 Index Fund Admiral", "category": "Funds", "currency": "USD", "windows": { "1Y": 0.178, "3Y": 0.725, "5Y": 0.943, "10Y": 2.87 } },
+    { "id": "VTWAX", "name": "Vanguard Total World Stock Index Fund", "category": "Funds", "currency": "USD", "windows": { "1Y": 0.141, "3Y": 0.547, "5Y": 0.635 }, "note": "10Y omitted: no native 10Y history" },
+    { "id": "VEUSX", "name": "Vanguard European Stock Index Fund", "category": "Funds", "currency": "USD", "windows": { "1Y": 0.064, "3Y": 0.271, "5Y": 0.342, "10Y": 0.96 } },
+    { "id": "VBIAX", "name": "Vanguard Balanced Index Fund Admiral", "category": "Funds", "currency": "USD", "windows": { "1Y": 0.104, "3Y": 0.362, "5Y": 0.418, "10Y": 1.54 } },
+    { "id": "VMFXX", "name": "Vanguard Federal Money Market Fund", "category": "Funds", "currency": "USD", "windows": { "1Y": 0.048, "3Y": 0.151, "5Y": 0.179, "10Y": 0.22 } },
+
+    { "id": "TIP", "name": "iShares TIPS Bond ETF", "category": "Government bonds", "currency": "USD", "windows": { "1Y": 0.032, "3Y": 0.058, "5Y": 0.094, "10Y": 0.31 } },
+    { "id": "GOVT", "name": "iShares U.S. Treasury Bond ETF", "category": "Government bonds", "currency": "USD", "windows": { "1Y": 0.029, "3Y": 0.012, "5Y": -0.064, "10Y": 0.14 } },
+    { "id": "IEGA", "name": "iShares Core Euro Government Bond UCITS ETF", "category": "Government bonds", "currency": "EUR", "windows": { "1Y": 0.027, "3Y": 0.061, "5Y": -0.082, "10Y": 0.05 } },
+    { "id": "IGLT", "name": "iShares Core UK Gilts UCITS ETF", "category": "Government bonds", "currency": "GBP", "windows": { "1Y": 0.018, "3Y": -0.041, "5Y": -0.214, "10Y": -0.09 } },
+    { "id": "IGOV", "name": "iShares International Treasury Bond ETF", "category": "Government bonds", "currency": "USD", "windows": { "1Y": 0.011, "3Y": -0.035, "5Y": -0.246, "10Y": -0.11 }, "note": "Raw export anomaly: 5Y drawdown deeper than 10Y" },
+
+    { "id": "VNQ", "name": "Vanguard Real Estate ETF", "category": "Real estate funds", "currency": "USD", "windows": { "1Y": 0.1113, "3Y": 0.2029, "5Y": -0.0078, "10Y": 0.6881 } },
+    { "id": "IYR", "name": "iShares U.S. Real Estate ETF", "category": "Real estate funds", "currency": "USD", "windows": { "1Y": 0.0032, "3Y": 0.3089, "5Y": 0.0598, "10Y": 0.5785 } },
+    { "id": "RWO", "name": "SPDR Dow Jones Global Real Estate ETF", "category": "Real estate funds", "currency": "USD", "windows": { "1Y": 0.0771, "3Y": 0.3310, "5Y": 0.0858, "10Y": 0.5090 } },
+    { "id": "IUKP", "name": "iShares UK Property UCITS ETF", "category": "Real estate funds", "currency": "GBP", "windows": { "1Y": 0.0993, "3Y": 0.1523, "5Y": -0.1837, "10Y": 0.1216 } },
+    { "id": "IPRP", "name": "iShares European Property Yield UCITS ETF", "category": "Real estate funds", "currency": "EUR", "windows": { "1Y": -0.0531, "3Y": 0.1432, "5Y": -0.2334, "10Y": 0.0625 } },
+
+    { "id": "BTC", "name": "Bitcoin", "category": "Crypto", "currency": "USD", "windows": { "1Y": -0.4413, "3Y": 0.1661, "5Y": 0.0674, "10Y": 50.7501 } },
+    { "id": "ETH", "name": "Ethereum", "category": "Crypto", "currency": "USD", "windows": { "1Y": -0.4632, "3Y": -0.3043, "5Y": -0.5717, "10Y": 194.6220 } },
+    { "id": "BNB", "name": "BNB", "category": "Crypto", "currency": "USD", "windows": { "1Y": -0.4616, "3Y": 0.4613, "5Y": -0.1077 } },
+    { "id": "XRP", "name": "XRP", "category": "Crypto", "currency": "USD", "windows": { "1Y": -0.5983, "3Y": 0.2020, "5Y": -0.1108, "10Y": 113.6069 } },
+    { "id": "SOL", "name": "Solana", "category": "Crypto", "currency": "USD", "windows": { "1Y": -0.5168, "3Y": -0.4073 } },
+    { "id": "TRX", "name": "TRON", "category": "Crypto", "currency": "USD", "windows": { "1Y": 0.0016, "3Y": 1.7041, "5Y": 2.6854 } },
+    { "id": "ADA", "name": "Cardano", "category": "Crypto", "currency": "USD", "windows": { "1Y": -0.6396, "3Y": -0.7897, "5Y": -0.9073 } },
+    { "id": "DOGE", "name": "Dogecoin", "category": "Crypto", "currency": "USD", "windows": { "1Y": -0.6187, "3Y": -0.4786, "5Y": -0.7273, "10Y": 205.6639 }, "note": "Export CAGR vs cumulative discrepancy" },
+    { "id": "LINK", "name": "Chainlink", "category": "Crypto", "currency": "USD", "windows": { "1Y": -0.3860, "3Y": -0.4982, "5Y": -0.6188 } },
+    { "id": "AVAX", "name": "Avalanche", "category": "Crypto", "currency": "USD", "windows": { "1Y": -0.5523, "3Y": -0.8572 } },
+
+    { "id": "NVDA", "name": "NVIDIA", "category": "Stocks", "currency": "USD", "windows": { "1Y": -0.2741, "3Y": 1.7353, "5Y": 3.6120, "10Y": 50.5009 } },
+    { "id": "AAPL", "name": "Apple", "category": "Stocks", "currency": "USD", "windows": { "1Y": 0.2451, "3Y": 0.7748, "5Y": 0.9463, "10Y": 11.6806 } },
+    { "id": "MSFT", "name": "Microsoft", "category": "Stocks", "currency": "USD", "windows": { "1Y": -0.0466, "3Y": 0.2445, "5Y": 0.4170, "10Y": 7.2481 } },
+    { "id": "AMZN", "name": "Amazon", "category": "Stocks", "currency": "USD", "windows": { "1Y": 0.1698, "3Y": 0.7771, "5Y": 0.6196, "10Y": 6.2018 }, "note": "Minor source rounding vs price-only" },
+    { "id": "JNJ", "name": "Johnson & Johnson", "category": "Stocks", "currency": "USD", "windows": { "1Y": 0.2686, "3Y": 0.7449, "5Y": 0.7253, "10Y": 1.9073 } }
+  ]
 }
